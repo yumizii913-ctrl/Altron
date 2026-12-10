@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ALTRON</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+<header>
+  <div class="brand">ALTRON</div>
+  <div class="btns">
+    <button id="btnChat" class="icon" aria-label="Chat history">History</button>
+    <button id="btnSettings" class="icon" aria-label="Settings">Settings</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="wave" width="640" height="640" aria-hidden="true"></canvas>
+    <button id="core" class="core" aria-label="Tap to stop speaking or toggle microphone"><span class="r r1"></span><span class="r r2"></span><span class="orb"></span></button>
+  </div>
+  <p id="status" class="status" aria-live="polite">Microphone is off</p>
+  <p id="live" class="live" aria-live="polite"></p>
+  <p id="notice" class="notice" role="alert" hidden></p>
+
+  <form id="form" class="bar" autocomplete="off">
+    <button type="button" id="mic" class="mic" aria-pressed="false" aria-label="Microphone on or off"><span class="dot"></span><span id="micLabel">Mic off</span></button>
+    <input id="text" type="text" placeholder="Type a message or say “Hey Altron”" aria-label="Message">
+    <button type="submit" class="send">Send</button>
+    <button type="button" id="stop" class="send ghost">Stop</button>
+  </form>
+</main>
+
+<aside id="chatPanel" class="panel" hidden>
+  <div class="ph"><h2>History</h2><span><button id="clear" class="link">Clear</button> <button class="link close" data-close="chatPanel">Close</button></span></div>
+  <div id="chat" class="chat"><p class="empty">No messages yet. Tap the mic and say “Hey Altron”.</p></div>
+</aside>
+
+<aside id="setPanel" class="panel" hidden>
+  <div class="ph"><h2>Settings</h2><button class="link close" data-close="setPanel">Close</button></div>
+  <div class="set">
+    <label>Recognition language
+      <select id="lang"><option value="en-IN">English / Hinglish (India)</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select>
+    </label>
+    <label>Voice <select id="voice"></select></label>
+    <label>Speech speed <input id="rate" type="range" min="0.7" max="1.4" step="0.05"></label>
+    <label class="row"><input id="wake" type="checkbox"> Require “Hey Altron” wake word</label>
+    <label>Passcode (only if the server asks for one) <input id="pass" type="password" autocomplete="off"></label>
+    <button id="testVoice" type="button" class="send">Test voice</button>
+    <p class="hint">Wake word and voice input work while this tab is open. Chrome, Edge and Safari work best. Use headphones to avoid ALTRON hearing itself.</p>
+  </div>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>
